@@ -12,7 +12,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { router } from 'expo-router';
-import { MaterialCommunityIcons, AntDesign, Ionicons } from '@expo/vector-icons';
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import AppleIcon from '../components/AppleIcon';
 import GoogleIcon from '../components/GoogleIcon';
 import {
@@ -38,10 +38,12 @@ export default function LoginScreen(): JSX.Element {
     try {
       setLoading(true);
 
+      const normalizedEmail = email.trim().toLowerCase();
+
       if (mode === 'signin') {
-        await signInWithEmail(email.trim(), password);
+        await signInWithEmail(normalizedEmail, password);
       } else {
-        await signUpWithEmail(email.trim(), password);
+        await signUpWithEmail(normalizedEmail, password);
       }
 
       router.replace('/home');

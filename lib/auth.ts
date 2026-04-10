@@ -16,7 +16,6 @@ import { auth } from './firebase';
 
 GoogleSignin.configure({
   webClientId: '462241765113-o9uchf9un3c8p12rvb2r6c1t02s1g7te.apps.googleusercontent.com',
-  iosClientId: 'https://soverenuploads.firebaseapp.com/__/auth/handler',
 });
 
 function randomNonce(length = 32): string {
@@ -51,7 +50,9 @@ export async function signInWithEmail(
 }
 
 export async function signInWithGoogle(): Promise<UserCredential> {
-  await GoogleSignin.hasPlayServices();
+  if (Platform.OS === 'android') {
+    await GoogleSignin.hasPlayServices();
+  }
 
   const result = await GoogleSignin.signIn();
 
