@@ -6,8 +6,8 @@ export default function RootLayout() {
     <RecordsProvider>
       <Stack>
         <Stack.Screen name="index" options={{ title: 'Login' }} />
-        <Stack.Screen name="home" options={{ title: 'Home' }} />
-        <Stack.Screen name="capture" options={{ title: 'Capture' }} />
+        <Stack.Screen name="(drawer)" options={{ title: 'Drawer', headerShown: false }} />
+ <Stack.Screen name="capture" options={{ title: 'Capture' }} />
         <Stack.Screen name="history" options={{ title: 'History' }} />
       </Stack>
     </RecordsProvider>

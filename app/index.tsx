@@ -17,10 +17,10 @@ import AppleIcon from '../components/AppleIcon';
 import GoogleIcon from '../components/GoogleIcon';
 import {
   signInWithEmail,
-  signInWithGoogle,
-  signInWithApple,
   signUpWithEmail,
+  resetPassword
 } from '../lib/auth';
+  
 
 export default function LoginScreen(): JSX.Element {
   const [email, setEmail] = useState('');
@@ -46,7 +46,7 @@ export default function LoginScreen(): JSX.Element {
         await signUpWithEmail(normalizedEmail, password);
       }
 
-      router.replace('/home');
+      router.replace('/(drawer)/home');
     } catch (error: any) {
       Alert.alert('Auth error', error?.message ?? 'Something went wrong.');
     } finally {
@@ -54,29 +54,43 @@ export default function LoginScreen(): JSX.Element {
     }
   };
 
-  const handleGoogle = async () => {
-    try {
-      setLoading(true);
-      await signInWithGoogle();
-      router.replace('/home');
-    } catch (error: any) {
-      Alert.alert('Google sign-in error', error?.message ?? 'Something went wrong.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handleForgotPassword = async () => {
+  if (!email.trim()) {
+    Alert.alert('Enter email', 'Please enter your email first.');
+    return;
+  }
 
-  const handleApple = async () => {
-    try {
-      setLoading(true);
-      await signInWithApple();
-      router.replace('/home');
-    } catch (error: any) {
-      Alert.alert('Apple sign-in error', error?.message ?? 'Something went wrong.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    await resetPassword(email.trim());
+    Alert.alert('Success', 'Password reset email sent.');
+  } catch (error: any) {
+    Alert.alert('Error', error?.message || 'Something went wrong.');
+  }
+};
+
+  // const handleGoogle = async () => {
+  //   try {
+  //     setLoading(true);
+  //     await signInWithGoogle();
+  //     router.replace('/home');
+  //   } catch (error: any) {
+  //     Alert.alert('Google sign-in error', error?.message ?? 'Something went wrong.');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  // const handleApple = async () => {
+  //   try {
+  //     setLoading(true);
+  //     await signInWithApple();
+  //     router.replace('/home');
+  //   } catch (error: any) {
+  //     Alert.alert('Apple sign-in error', error?.message ?? 'Something went wrong.');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -125,8 +139,14 @@ export default function LoginScreen(): JSX.Element {
                   color="#555"
                 />
               </Pressable>
+              
             </View>
+            
           </View>
+<Pressable onPress={handleForgotPassword}>
+  <Text style={styles.linkText}>Forgot password?</Text>
+</Pressable>
+          
 
           <Pressable
             style={[styles.submitButton, loading && styles.disabledButton]}
@@ -152,7 +172,7 @@ export default function LoginScreen(): JSX.Element {
             </Text>
           </Text>
 
-          <View style={styles.dividerRow}>
+          {/* <View style={styles.dividerRow}>
             <View style={styles.divider} />
             <Text style={styles.dividerText}>Or With</Text>
             <View style={styles.divider} />
@@ -166,17 +186,17 @@ export default function LoginScreen(): JSX.Element {
             >
               <GoogleIcon size={20} />
               <Text style={styles.socialButtonText}>Google</Text>
-            </Pressable>
+            </Pressable> */}
 
-            <Pressable
+            {/* <Pressable
               style={[styles.socialButton, loading && styles.disabledButton]}
               onPress={handleApple}
               disabled={loading}
             >
               <AppleIcon size={20} color="#151717" />
               <Text style={styles.socialButtonText}>Apple</Text>
-            </Pressable>
-          </View>
+            </Pressable> */}
+          {/* </View> */}
         </View>
       </View>
     </SafeAreaView>
@@ -192,7 +212,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 20,
-    backgroundColor: '#f4f6fb',
+    backgroundColor: '#ffffff',
   },
   logo: {
     width: 220,
@@ -259,6 +279,7 @@ const styles = StyleSheet.create({
   linkText: {
     color: '#2d79f3',
     fontWeight: '500',
+    
   },
   dividerRow: {
     flexDirection: 'row',
